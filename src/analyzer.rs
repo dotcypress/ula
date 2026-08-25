@@ -85,7 +85,7 @@ impl LogicAnalyzer {
     ///
     /// Drains the sampler's data into the serial port and turns off the status LED.
     pub fn acquisition_done(&mut self) {
-        self.sampler.drain(&mut self.serial);
+        self.sampler.start_drain(&mut self.serial);
         self.status_led.set_low().unwrap();
     }
 
@@ -152,6 +152,7 @@ impl LogicAnalyzer {
                 }
             }
         }
+        self.sampler.drain(&mut self.serial);
     }
 
     /// Parses incoming serial data to identify and construct Sump commands.
